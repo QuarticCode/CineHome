@@ -7,9 +7,9 @@
       "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
-    --color-amber-700: oklch(55.5% 0.163 48.998);
+    --color-green-600: oklch(62.7% 0.194 149.214);
+    --color-green-700: oklch(52.7% 0.154 150.069);
     --color-blue-300: oklch(80.9% 0.105 251.813);
-    --color-blue-500: oklch(62.3% 0.214 259.815);
     --color-blue-700: oklch(48.8% 0.243 264.376);
     --color-blue-800: oklch(42.4% 0.199 265.638);
     --color-blue-950: oklch(28.2% 0.091 267.935);
@@ -177,9 +177,6 @@
   .relative {
     position: relative;
   }
-  .m-6 {
-    margin: calc(var(--spacing) * 6);
-  }
   .contents {
     display: contents;
   }
@@ -188,6 +185,24 @@
   }
   .table {
     display: table;
+  }
+  .h-\[520px\] {
+    height: 520px;
+  }
+  .h-\[640px\] {
+    height: 640px;
+  }
+  .w-\[120px\] {
+    width: 120px;
+  }
+  .w-\[240px\] {
+    width: 240px;
+  }
+  .w-\[480\] {
+    width: 480;
+  }
+  .w-\[480px\] {
+    width: 480px;
   }
   .border-collapse {
     border-collapse: collapse;
@@ -204,14 +219,20 @@
   .flex-row {
     flex-direction: row;
   }
+  .items-center {
+    align-items: center;
+  }
   .justify-between {
     justify-content: space-between;
+  }
+  .justify-center {
+    justify-content: center;
   }
   .justify-evenly {
     justify-content: space-evenly;
   }
-  .gap-4 {
-    gap: calc(var(--spacing) * 4);
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
   }
   .gap-8 {
     gap: calc(var(--spacing) * 8);
@@ -223,8 +244,8 @@
     border-style: var(--tw-border-style);
     border-width: 1px;
   }
-  .bg-blue-500 {
-    background-color: var(--color-blue-500);
+  .bg-blue-700 {
+    background-color: var(--color-blue-700);
   }
   .bg-blue-800 {
     background-color: var(--color-blue-800);
@@ -232,14 +253,17 @@
   .bg-blue-950 {
     background-color: var(--color-blue-950);
   }
+  .bg-green-600 {
+    background-color: var(--color-green-600);
+  }
   .p-2 {
     padding: calc(var(--spacing) * 2);
   }
+  .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
   .p-6 {
     padding: calc(var(--spacing) * 6);
-  }
-  .p-8 {
-    padding: calc(var(--spacing) * 8);
   }
   .text-2xl {
     font-size: var(--text-2xl);
@@ -253,11 +277,8 @@
     --tw-font-weight: var(--font-weight-bold);
     font-weight: var(--font-weight-bold);
   }
-  .text-amber-700 {
-    color: var(--color-amber-700);
-  }
-  .text-blue-700 {
-    color: var(--color-blue-700);
+  .text-green-700 {
+    color: var(--color-green-700);
   }
   .text-white {
     color: var(--color-white);

@@ -1,13 +1,14 @@
 import { Router, type Request, type Response } from "express";
 import path from "path";
 import fs from "fs";
+import { settings } from "../settings";
 
 const video = Router();
 
-video.get(/^\/videos\/(.+)$/, (req, res) => {
+video.get(/^\/videos\/(.+)$/, (req: Request, res: Response) => {
   const relativePath = req.params[0] as string;
   const fullPath = path.join(
-    path.join(__dirname, "../../public/videos"),
+    settings.content_path,
     relativePath
   );
 

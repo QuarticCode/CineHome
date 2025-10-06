@@ -1,0 +1,13 @@
+<%- include("partials/header.ejs") %>
+
+<section>
+    <form action="/admin" method="post"  class="flex flex-col w-[480px] justify-between items-center h-[520px]">
+        <div class="flex flex-row gap-2 items-center justify-center">
+            <label for="path" class="text-xl font-bold">Ruta de Recursos</label>
+            <input type="text" name="path" id="path" class="rounded-2xl p-2 bg-blue-700 text-white" />
+        </div>
+        <button type="submit" class="bg-green-600 p-4 rounded-2xl text-white text-xl">Enviar</button>
+    </form>
+</section>
+
+<%- include("partials/footer.ejs") %>
