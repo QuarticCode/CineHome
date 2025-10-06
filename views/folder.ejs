@@ -1,11 +1,8 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Carpeta: <%= currentPath || 'Raíz' %></title>
-</head>
-<body>
-  <h1>Carpeta: <%= currentPath || 'Raíz' %></h1>
-  <ul>
+<%- include('partials/header.ejs') %>
+
+<section class="p-6 flex flex-col gap-8">
+  <h1 class="text-2xl font-bold rounded-2xl bg-blue-800 text-white p-2">Carpeta: <%= currentPath || 'Raíz' %></h1>
+  <ul >
     <% contents.forEach(item => { %>
       <% const fullPath = currentPath ? currentPath + '/' + item.name : item.name; %>
       <% if (item.type === 'folder') { %>
@@ -15,5 +12,7 @@
       <% } %>
     <% }) %>
   </ul>
-</body>
-</html>
+</section>
+
+
+<%- include('partials/footer.ejs') %>

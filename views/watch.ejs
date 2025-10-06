@@ -1,14 +1,10 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Reproduciendo: <%= filename %></title>
-  <link href="https://vjs.zencdn.net/7.20.3/video-js.css" rel="stylesheet" />
-</head>
-<body>
-  <h1>Reproduciendo: <%= filename %></h1>
+<%- include('partials/header.ejs') %>
+
+<section class="p-6 flex flex-col gap-8">
+  <h1 class="text-2xl font-bold rounded-2xl bg-blue-800 text-white p-2">Reproduciendo: <%= filename %></h1>
   <video id="video-player" class="video-js" controls preload="auto" width="640" height="360">
     <source src="/media/<%= videoPath %>" type="video/mp4" />
   </video>
-  <script src="https://vjs.zencdn.net/7.20.3/video.min.js"></script>
-</body>
-</html>
+</section>
+
+<%- include('partials/footer.ejs') %>

@@ -9,6 +9,7 @@ const VIDEO_ROOT = path.join(__dirname, "../public/videos");
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "../views"));
 app.use("/media", express.static(VIDEO_ROOT));
+app.use("/css", express.static(path.join(__dirname, "../css")));
 
 // Ruta dinámica usando expresión regular compatible con Express 5
 app.get(/^\/videos\/(.+)$/, (req, res) => {
