@@ -1,0 +1,13 @@
+# Node Modules
+node_modules/
+
+# Locks files
+package-lock.json
+pnpm-lock.yalm
+
+# Compile file
+dist/
+
+# Public root, experimental folder
+public/*
+!public/.gitignore

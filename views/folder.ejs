@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Carpeta: <%= currentPath || 'Raíz' %></title>
+</head>
+<body>
+  <h1>Carpeta: <%= currentPath || 'Raíz' %></h1>
+  <ul>
+    <% contents.forEach(item => { %>
+      <% const fullPath = currentPath ? currentPath + '/' + item.name : item.name; %>
+      <% if (item.type === 'folder') { %>
+        <li><a href="/videos/<%= encodeURIComponent(fullPath) %>">📁 <%= item.name %></a></li>
+      <% } else { %>
+        <li><a href="/videos/<%= encodeURIComponent(fullPath) %>">🎬 <%= item.name %></a></li>
+      <% } %>
+    <% }) %>
+  </ul>
+</body>
+</html>
