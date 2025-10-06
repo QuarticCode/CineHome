@@ -11,3 +11,6 @@ dist/
 # Public root, experimental folder
 public/*
 !public/.gitignore
+
+# Config file
+config.json

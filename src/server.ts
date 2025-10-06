@@ -3,14 +3,14 @@ import path from "path";
 
 const app = express();
 const PORT = 3000;
-const VIDEO_ROOT = path.join(__dirname, "../public/videos");
 
 import home from "./routes/home";
 import video from "./routes/video";
+import { settings } from "./settings";
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "../views"));
-app.use("/media", express.static(VIDEO_ROOT));
+app.use("/media", express.static(settings.content_path));
 app.use("/css", express.static(path.join(__dirname, "../css")));
 
 // Ruta dinámica usando expresión regular compatible con Express 5
