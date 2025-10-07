@@ -2,10 +2,12 @@ import { Router, type Request, type Response } from "express";
 import fs from "fs";
 import path from "path";
 import { settings } from "../settings";
+import { checkUser } from "../middleware/checkUser";
+import { checkExpiration } from "../middleware/checkExpiration";
 
 const home = Router();
 
-home.get("/", (req: Request, res: Response) => {
+home.get("/", checkUser, checkExpiration, (req: Request, res: Response) => {
   const contents = fs
     .readdirSync(settings.content_path)
     .map((name) => {

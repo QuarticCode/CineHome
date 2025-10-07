@@ -14,3 +14,6 @@ public/*
 
 # Config file
 config.json
+
+# Database
+database/

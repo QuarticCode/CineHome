@@ -1,10 +1,12 @@
 import { Router, type Response, type Request } from "express";
 import { existsSync } from "fs";
 import { settings } from "../settings";
+import { checkUser } from "../middleware/checkUser";
+import { checkExpiration } from "../middleware/checkExpiration";
 
 const admin = Router();
 
-admin.get("/admin", (req: Request, res: Response) => {
+admin.get("/admin", checkUser, checkExpiration, (req: Request, res: Response) => {
   res.render("admin");
 });
 
