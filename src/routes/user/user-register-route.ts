@@ -20,8 +20,14 @@ userRegisterRoute.post("/register", checkAdminPermission, async (req, res) => {
     const password = req.body.password as string;
 
     if (password.length < 8) {
-      res.render("register", {
+      return res.render("register", {
         password_error: "Debe de tener al menos 8 caracteres",
+      });
+    }
+
+    if (!password.includes("@") || !password.includes("*")) {
+      return res.render("register", {
+        password_error: "Debe de tener al menos una @ o un *",
       });
     }
   }
@@ -33,6 +39,7 @@ userRegisterRoute.post("/register", checkAdminPermission, async (req, res) => {
     phone_number: req.body.phone_number,
     password,
     expired_date: req.body.expired_date,
+    is_connected: "on",
   };
 
   const returning_user = await db
@@ -55,6 +62,7 @@ userRegisterRoute.post("/register", checkAdminPermission, async (req, res) => {
     httpOnly: true,
     expires: new Date(returning_user.expired_date.toString()),
   });
+
   res.clearCookie("admin_permission_token");
 
   res.redirect(301, "/");

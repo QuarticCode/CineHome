@@ -6,4 +6,5 @@ export const userTable = sqliteTable("user", {
   password: text().notNull(),
   phone_number: text().notNull(),
   expired_date: text().notNull(),
+  is_connected: text().notNull(),
 });

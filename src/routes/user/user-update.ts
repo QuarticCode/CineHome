@@ -18,7 +18,7 @@ userUpdateRoute.post("/update", async (req: Request, res: Response) => {
     });
 
   if (!user) {
-    res.render("admin", { error_user_date_expiration: "User not found!" });
+    return res.render("admin", { error_user_date_expiration: "User not found!" });
   }
 
   const resolve = await db.update(userTable)

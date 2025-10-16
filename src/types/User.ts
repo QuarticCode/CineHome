@@ -3,4 +3,5 @@ export type User = {
   phone_number: string;
   password: string;
   expired_date: string;
+  is_connected: string;
 };

@@ -22,21 +22,38 @@ userSignInRoute.post("/signin", async (req: Request, res: Response) => {
       return e[0];
     });
 
-  if (match && bcrypt.compareSync(password, match.password)) {
-    res.cookie("session_token", match.password, {
-      httpOnly: true,
-      expires: new Date(match.expired_date.toString()),
-    });
-
-    res.cookie("session_id", match.id, {
-      httpOnly: true,
-      expires: new Date(match.expired_date.toString()),
-    });
-
-    res.redirect(301, "/");
-  } else {
-    res.render("signin", { error: "Incorrect Password" });
+  if (!match) {
+    return res.render("signin", { error: "Invalid User" });
   }
+
+  if (match.is_connected == "on") {
+    return res.render("signin", { error: "El usuario ya esta conectado..." });
+  }
+
+  if (!bcrypt.compareSync(password, match.password)) {
+    return res.render("signin", { error: "Incorrect Password" });
+  }
+
+  const resolve = await db
+    .update(userTable)
+    .set({ is_connected: "on" })
+    .where(eq(userTable.id, match.id))
+    .returning()
+    .then((e) => {
+      return e[0];
+    });
+
+  res.cookie("session_token", match.password, {
+    httpOnly: true,
+    expires: new Date(match.expired_date.toString()),
+  });
+
+  res.cookie("session_id", match.id, {
+    httpOnly: true,
+    expires: new Date(match.expired_date.toString()),
+  });
+
+  res.redirect(301, "/");
 });
 
 export default userSignInRoute;

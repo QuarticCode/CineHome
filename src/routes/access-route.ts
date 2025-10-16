@@ -11,7 +11,7 @@ accessRoute.post("/access", (req: Request, res: Response) => {
   const { password } = req.body;
 
   if (!bcrypt.compareSync(password, process.env.ADMIN_PASSWORD as string)) {
-    res.render("access-page", { error: "Incorrect Password" });
+    return res.render("access-page", { error: "Incorrect Password" });
   } else {
     res.cookie("admin_permission_token", bcrypt.hashSync(password, 10), {
       httpOnly: true,
