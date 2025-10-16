@@ -12,6 +12,7 @@ import userSignInRoute from "./routes/user/user-signin-route";
 import { settings } from "./settings";
 import cookieParser from "cookie-parser";
 import userInfoRoute from "./routes/user/user-info-route";
+import accessRoute from "./routes/access-route";
 
 app.use(cookieParser());
 app.use(express.urlencoded());
@@ -22,6 +23,7 @@ app.use("/media", express.static(settings.content_path));
 app.use("/css", express.static(path.join(__dirname, "../css")));
 
 app.use(home);
+app.use(accessRoute);
 app.use(userRegisterRoute);
 app.use(userSignInRoute);
 app.use(userInfoRoute);

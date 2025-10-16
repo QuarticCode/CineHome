@@ -3,14 +3,23 @@ import bcrypt from "bcryptjs";
 import { User } from "../../types/User";
 import { db } from "../..";
 import { userTable } from "../../db/schema";
+import { checkAdminPermission } from "../../middleware/checkAdminPermission";
 
 const userRegisterRoute = Router();
 
-userRegisterRoute.get("/register", (req: Request, res: Response) => {
-  res.render("register");
+userRegisterRoute.get("/register", checkAdminPermission, (req: Request, res: Response) => {
+  res.render("register", { password_error: ""});
 });
 
-userRegisterRoute.post("/register", async (req, res) => {
+userRegisterRoute.post("/register", checkAdminPermission, async (req, res) => {
+  if (req.body.password) {
+    const password = req.body.password as string;
+
+    if(password.length < 8){
+      res.render("register", { password_error: "Debe de tener al menos 8 caracteres" });
+    }
+  }
+
   const password = bcrypt.hashSync(req.body.password, 10);
 
   const user: User = {
@@ -37,8 +46,9 @@ userRegisterRoute.post("/register", async (req, res) => {
   );
 
   res.cookie("session_id", returning_user.id, { httpOnly: true });
+  res.clearCookie("admin_permission_token")
 
-  return res.redirect(200, "/");
+  res.redirect("/");
 });
 
 export default userRegisterRoute;

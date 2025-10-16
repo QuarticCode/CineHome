@@ -7,13 +7,11 @@ import bcrypt from "bcryptjs";
 const userSignInRoute = Router();
 
 userSignInRoute.get("/signin", async (req: Request, res: Response) => {
-  res.render("signin");
+  res.render("signin", { error: "" });
 });
 
 userSignInRoute.post("/signin", async (req: Request, res: Response) => {
   const { name, password } = req.body;
-
-  console.log(req.body);
 
   const match = await db
     .select()
@@ -24,14 +22,21 @@ userSignInRoute.post("/signin", async (req: Request, res: Response) => {
       return e[0];
     });
 
-  console.log(match);
-
   if (match && bcrypt.compareSync(password, match.password)) {
-    res.cookie("session_token", match.password);
-  }
-  res.cookie("session_id", match.id, { httpOnly: true });
+    res.cookie("session_token", match.password, {
+      httpOnly: true,
+      expires: new Date(match.expired_date),
+    });
 
-  res.redirect(301, "/");
+    res.cookie("session_id", match.id, {
+      httpOnly: true,
+      expires: new Date(match.expired_date),
+    });
+
+    res.redirect(301, "/");
+  } else {
+    res.render("signin", { error: "Incorrect Password" });
+  }
 });
 
 export default userSignInRoute;

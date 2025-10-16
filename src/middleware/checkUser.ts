@@ -11,7 +11,7 @@ export const checkUser = async (
   const session_id = req.cookies?.session_id;
 
   if (!session_id) {
-    return res.redirect("/register");
+    return res.redirect("/access");
   }
 
   const user = await db
@@ -24,7 +24,7 @@ export const checkUser = async (
     });
 
   if (!user) {
-    return res.redirect("/register");
+    return res.redirect("/access");
   }
 
   next();
