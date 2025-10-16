@@ -7,16 +7,22 @@ import { checkAdminPermission } from "../../middleware/checkAdminPermission";
 
 const userRegisterRoute = Router();
 
-userRegisterRoute.get("/register", checkAdminPermission, (req: Request, res: Response) => {
-  res.render("register", { password_error: ""});
-});
+userRegisterRoute.get(
+  "/register",
+  checkAdminPermission,
+  (req: Request, res: Response) => {
+    res.render("register", { password_error: "" });
+  }
+);
 
 userRegisterRoute.post("/register", checkAdminPermission, async (req, res) => {
   if (req.body.password) {
     const password = req.body.password as string;
 
-    if(password.length < 8){
-      res.render("register", { password_error: "Debe de tener al menos 8 caracteres" });
+    if (password.length < 8) {
+      res.render("register", {
+        password_error: "Debe de tener al menos 8 caracteres",
+      });
     }
   }
 
@@ -45,8 +51,11 @@ userRegisterRoute.post("/register", checkAdminPermission, async (req, res) => {
     }
   );
 
-  res.cookie("session_id", returning_user.id, { httpOnly: true });
-  res.clearCookie("admin_permission_token")
+  res.cookie("session_id", returning_user.id, {
+    httpOnly: true,
+    expires: new Date(returning_user.expired_date.toString()),
+  });
+  res.clearCookie("admin_permission_token");
 
   res.redirect(301, "/");
 });

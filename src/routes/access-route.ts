@@ -15,7 +15,7 @@ accessRoute.post("/access", (req: Request, res: Response) => {
   } else {
     res.cookie("admin_permission_token", bcrypt.hashSync(password, 10), {
       httpOnly: true,
-      expires: new Date(Date.now() + 300000),
+      expires: new Date(Date.now() + 90000),
     });
     res.render("register", { password_error: "" });
   }

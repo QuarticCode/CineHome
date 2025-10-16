@@ -25,12 +25,12 @@ userSignInRoute.post("/signin", async (req: Request, res: Response) => {
   if (match && bcrypt.compareSync(password, match.password)) {
     res.cookie("session_token", match.password, {
       httpOnly: true,
-      expires: new Date(match.expired_date),
+      expires: new Date(match.expired_date.toString()),
     });
 
     res.cookie("session_id", match.id, {
       httpOnly: true,
-      expires: new Date(match.expired_date),
+      expires: new Date(match.expired_date.toString()),
     });
 
     res.redirect(301, "/");
