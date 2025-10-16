@@ -13,6 +13,7 @@ import { settings } from "./settings";
 import cookieParser from "cookie-parser";
 import userInfoRoute from "./routes/user/user-info-route";
 import accessRoute from "./routes/access-route";
+import userUpdateRoute from "./routes/user/user-update";
 
 app.use(cookieParser());
 app.use(express.urlencoded());
@@ -29,6 +30,7 @@ app.use(userSignInRoute);
 app.use(userInfoRoute);
 app.use(video);
 app.use(admin);
+app.use(userUpdateRoute);
 
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`Servidor corriendo en http://localhost:${PORT}`);

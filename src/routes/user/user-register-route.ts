@@ -48,7 +48,7 @@ userRegisterRoute.post("/register", checkAdminPermission, async (req, res) => {
   res.cookie("session_id", returning_user.id, { httpOnly: true });
   res.clearCookie("admin_permission_token")
 
-  res.redirect("/");
+  res.redirect(301, "/");
 });
 
 export default userRegisterRoute;

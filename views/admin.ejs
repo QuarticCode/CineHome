@@ -1,13 +1,62 @@
 <%- include("partials/header.ejs") %>
 
-<section>
-    <form action="/admin" method="post"  class="flex flex-col w-[480px] justify-between items-center h-[520px]">
-        <div class="flex flex-row gap-2 items-center justify-center">
-            <label for="path" class="text-xl font-bold">Ruta de Recursos</label>
-            <input type="text" required name="path" id="path" class="rounded-2xl p-2 bg-blue-700 text-white" />
-        </div>
-        <button type="submit" class="bg-green-600 p-4 rounded-2xl text-white text-xl">Enviar</button>
-    </form>
+<section class="flex justify-center items-center">
+  <form
+    action="/admin"
+    method="post"
+    class="flex flex-col w-[480px] bg-blue-200 rounded-2xl mt-8 p-8"
+  >
+    <div class="flex flex-row gap-2 items-center justify-center">
+      <label for="path">Ruta de Recursos</label>
+      <input
+        type="text"
+        required
+        name="path"
+        id="path"
+        class="rounded-2xl p-2 bg-blue-400 text-white"
+      />
+    </div>
+    <button
+      type="submit"
+      class="bg-green-600 mt-4 p-1 rounded-2xl text-white w-[120px]"
+    >
+      Enviar
+    </button>
+  </form>
 </section>
+
+<div class="flex flex-col mt-8 justify-center items-center">
+  <h1 class="text-xl font-bold">Cambio de Fecha de expiracion de usuario</h1>
+  <section class="flex justify-center items-center">
+    <form
+      action="/update"
+      method="post"
+      class="flex flex-col w-[480px] bg-blue-200 rounded-2xl mt-8 p-8"
+    >
+      <label for="name">User</label>
+      <input
+        type="text"
+        required
+        name="name"
+        id="name"
+        class="rounded-2xl p-2 bg-blue-400 text-white"
+      />
+      <label for="new_expiration_date">New Expiration Date</label>
+      <input
+        type="date"
+        required
+        name="new_expiration_date"
+        id="new_expiration_date"
+        class="rounded-2xl p-2 bg-blue-400 text-white"
+      />
+      <button
+        type="submit"
+        class="bg-green-600 mt-4 p-1 rounded-2xl text-white w-[120px]"
+      >
+        Enviar
+      </button>
+    </form>
+  </section>
+</div>
 
 <%- include("partials/footer.ejs") %>
