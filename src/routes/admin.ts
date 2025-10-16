@@ -13,7 +13,7 @@ admin.get(
   checkExpiration,
   checkIsAdmin,
   (req: Request, res: Response) => {
-    req.cookies.res.render("admin");
+    res.render("admin");
   }
 );
 
@@ -21,6 +21,7 @@ admin.post(
   "/admin",
   checkUser,
   checkExpiration,
+  checkIsAdmin,
   (req: Request, res: Response) => {
     const { path } = req.body;
 

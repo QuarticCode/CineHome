@@ -1,0 +1,13 @@
+<%- include('partials/header') %>
+
+<section class="flex justify-center items-center">
+    <form action="/signin" method="post" class="flex flex-col w-[560px]">
+        <label for="name">Nombre:</label>
+        <input type="text" name="name" id="name" class="bg-blue-400 rounded-2xl w-[320px] p-2">
+        <label for="name">Contrasena:</label>
+        <input type="password" name="password" id="password" class="bg-blue-400 rounded-2xl w-[320px] p-2">
+        <button type="submit">Entrar</button>
+    </form>
+</section>
+
+<%- include('partials/footer') %>

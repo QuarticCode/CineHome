@@ -1,26 +1,21 @@
-import { Request, Response, NextFunction } from 'express';
-import { AppDataSource } from '../data-source';
-import { User } from '../models/User';
+import { Request, Response, NextFunction } from "express";
+import bcrypt from "bcryptjs";
 
-export const checkIsAdmin = async (req: Request, res: Response, next: NextFunction) => {
-  const userId = req.cookies?.userId;
+export const checkIsAdmin = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  const session_admin_token = req.cookies?.session_admin_token;
 
-  if (!userId) {
-    return res.redirect('/register');
-  }
-
-  const user = await AppDataSource.manager.findOne(User, {
-    where: { id: parseInt(userId) },
-  });
-
-  if (!user) {
-    return res.redirect('/register');
-  }
-
-  if (user.is_admin) {
-    return res.render('admin');
-  } else {
-    res.redirect("/")
+  if (
+    !session_admin_token &&
+    !bcrypt.compareSync(
+      session_admin_token,
+      process.env.ADMIN_PASSWORD as string
+    )
+  ) {
+    res.render("folder");
   }
 
   next();

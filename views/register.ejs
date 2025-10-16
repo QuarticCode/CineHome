@@ -6,11 +6,17 @@
         <input type="text" name="name" id="name" class="bg-blue-400 rounded-2xl w-[320px] p-2">
         <label for="phone_number">Numero de Telefono:</label>
         <input type="text" name="phone_number" id="phone_number" class="bg-blue-400 rounded-2xl w-[320px] p-2">
+        <label for="name">Contrasena:</label>
+        <input type="password" name="password" id="password" class="bg-blue-400 rounded-2xl w-[320px] p-2">
         <label for="expired_date">Fecha de expiracion:</label>
         <input type="date" name="expired_date" id="expired_date" class="bg-blue-400 rounded-2xl w-[320px] p-2">
-        <label for="is_admin">Admin:</label>
-        <input type="checkbox" name="is_admin" id="is_admin">
         <button type="submit">Crear Usuario</button>
+        <div class="flex flex-row gap-4">
+            <h1>Tienes una cuenta ya creada ?</h1>
+            <a href="/signin" class="block text-blue-400 font-bold hover:text-blue-800">
+                Entrar
+            </a>
+        </div>
     </form>
 </section>
 
