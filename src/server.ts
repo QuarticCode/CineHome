@@ -25,6 +25,7 @@ app.use("/media", express.static(settings.content_path));
 app.use("/css", express.static(path.join(__dirname, "../css")));
 
 app.use(home);
+app.use(userLogout);
 app.use(accessRoute);
 app.use(userRegisterRoute);
 app.use(userSignInRoute);
@@ -32,7 +33,6 @@ app.use(userInfoRoute);
 app.use(video);
 app.use(admin);
 app.use(userUpdateRoute);
-app.use(userLogout);
 
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`Servidor corriendo en http://localhost:${PORT}`);

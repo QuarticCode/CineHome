@@ -3,7 +3,7 @@ import { checkUser } from "../../middleware/checkUser";
 
 const userLogout = Router();
 
-userLogout.get("/logout", checkUser, (req: Request, res: Response) => {
+userLogout.post("/logout", checkUser, (req: Request, res: Response) => {
   res.clearCookie("session_id");
   res.clearCookie("session_token");
 
