@@ -24,6 +24,10 @@ app.set("views", path.join(__dirname, "../views"));
 app.use("/media", express.static(settings.content_path));
 app.use("/css", express.static(path.join(__dirname, "../css")));
 
+// Video.js source files
+app.use("/video/js", express.static(path.join(__dirname, "../node_modules/video.js/dist/video.min.js")));
+app.use("/video/css", express.static(path.join(__dirname, "../node_modules/video.js/dist/video-js.css")));
+
 app.use(home);
 app.use(userLogout);
 app.use(accessRoute);
