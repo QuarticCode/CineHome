@@ -10,7 +10,6 @@ const userInfoRoute = Router();
 userInfoRoute.get(
   "/account",
   checkUser,
-  checkExpiration,
   async (req: Request, res: Response) => {
     const id = req.cookies?.session_id;
     const user = await db
