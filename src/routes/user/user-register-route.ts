@@ -24,12 +24,6 @@ userRegisterRoute.post("/register", checkAdminPermission, async (req, res) => {
         password_error: "Debe de tener al menos 8 caracteres",
       });
     }
-
-    if (!password.includes("@") || !password.includes("*")) {
-      return res.render("register", {
-        password_error: "Debe de tener al menos una @ o un *",
-      });
-    }
   }
 
   const password = bcrypt.hashSync(req.body.password, 10);

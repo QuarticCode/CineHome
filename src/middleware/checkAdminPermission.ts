@@ -9,13 +9,13 @@ export const checkAdminPermission = async (
   const admin_permission_token = req.cookies?.admin_permission_token;
 
   if (
-    !admin_permission_token &&
+    !admin_permission_token ||
     !bcrypt.compareSync(
       admin_permission_token,
       process.env.ADMIN_PASSWORD as string
     )
   ) {
-    res.render("access");
+    res.render("access-page", { error: ""});
   }
 
   next();

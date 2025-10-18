@@ -2,10 +2,11 @@ import { Router, type Request, type Response } from "express";
 import { db } from "../..";
 import { userTable } from "../../db/schema";
 import { eq } from "drizzle-orm";
+import { checkIsAdmin } from "../../middleware/checkIsAdmin";
 
 const userUpdateRoute = Router();
 
-userUpdateRoute.post("/update", async (req: Request, res: Response) => {
+userUpdateRoute.post("/update", checkIsAdmin, async (req: Request, res: Response) => {
   const { name, new_expiration_date } = req.body;
 
   const user = await db
