@@ -6,17 +6,16 @@ export const checkAdminPermission = async (
   res: Response,
   next: NextFunction
 ) => {
-  const admin_permission_token = req.cookies?.admin_permission_token;
-
-  if (
-    !admin_permission_token ||
-    !bcrypt.compareSync(
-      admin_permission_token,
-      process.env.ADMIN_PASSWORD as string
-    )
-  ) {
-    res.render("access-page", { error: ""});
+  try {
+    const admin_permission_token = req.cookies?.admin_permission_token;
+    if (!admin_permission_token) throw new Error();
+    const isValid = await bcrypt.compare(
+      process.env.ADMIN_PASSWORD_NOHASH!,
+      admin_permission_token
+    );
+    if (!isValid) return res.render("access-page", { error: "" });
+    return next();
+  } catch (err) {
+    return res.status(500).send("Internal error");
   }
-
-  next();
 };

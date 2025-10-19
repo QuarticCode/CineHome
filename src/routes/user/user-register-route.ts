@@ -11,55 +11,69 @@ userRegisterRoute.get(
   "/register",
   checkAdminPermission,
   (req: Request, res: Response) => {
-    res.render("register", { password_error: "" });
+    return res.render("register", { password_error: "" });
   }
 );
 
-userRegisterRoute.post("/register", checkAdminPermission, async (req, res) => {
-  if (req.body.password) {
-    const password = req.body.password as string;
+userRegisterRoute.post(
+  "/register",
+  checkAdminPermission,
+  async (req: Request, res: Response) => {
+    try {
+      const rawPassword = req.body.password as string;
 
-    if (password.length < 8) {
-      return res.render("register", {
-        password_error: "Debe de tener al menos 8 caracteres",
+      if (!rawPassword || rawPassword.length < 8) {
+        return res.render("register", {
+          password_error: "Debe de tener al menos 8 caracteres",
+        });
+      }
+
+      const password = bcrypt.hashSync(rawPassword, 10);
+
+      const user: User = {
+        name: req.body.name,
+        phone_number: req.body.phone_number,
+        password,
+        expired_date: req.body.expired_date,
+        is_connected: "on",
+      };
+
+      const inserted = await db
+        .insert(userTable)
+        .values({ ...user })
+        .returning();
+
+      const returning_user = inserted[0];
+
+      if (!returning_user) {
+        return res.status(500).render("register", {
+          general_error: "No se pudo registrar el usuario",
+        });
+      }
+
+      res.cookie(
+        "session_token",
+        bcrypt.hashSync(returning_user.id.toString(), 10),
+        {
+          httpOnly: true,
+        }
+      );
+
+      res.cookie("session_id", returning_user.id, {
+        httpOnly: true,
+        expires: new Date(returning_user.expired_date.toString()),
+      });
+
+      res.clearCookie("admin_permission_token");
+
+      return res.redirect(301, "/");
+    } catch (err) {
+      console.error("Error en registro:", err);
+      return res.status(500).render("register", {
+        general_error: "Ocurrió un error al registrar el usuario",
       });
     }
   }
-
-  const password = bcrypt.hashSync(req.body.password, 10);
-
-  const user: User = {
-    name: req.body.name,
-    phone_number: req.body.phone_number,
-    password,
-    expired_date: req.body.expired_date,
-    is_connected: "on",
-  };
-
-  const returning_user = await db
-    .insert(userTable)
-    .values({ ...user })
-    .returning()
-    .then((e) => {
-      return e[0];
-    });
-
-  res.cookie(
-    "session_token",
-    bcrypt.hashSync(returning_user.id.toString(), 10),
-    {
-      httpOnly: true,
-    }
-  );
-
-  res.cookie("session_id", returning_user.id, {
-    httpOnly: true,
-    expires: new Date(returning_user.expired_date.toString()),
-  });
-
-  res.clearCookie("admin_permission_token");
-
-  res.redirect(301, "/");
-});
+);
 
 export default userRegisterRoute;
