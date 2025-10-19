@@ -3,7 +3,6 @@ import { db } from "../..";
 import { userTable } from "../../db/schema";
 import { eq } from "drizzle-orm";
 import { checkUser } from "../../middleware/checkUser";
-import { checkExpiration } from "../../middleware/checkExpiration";
 
 const userInfoRoute = Router();
 

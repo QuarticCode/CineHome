@@ -9,8 +9,9 @@ export const checkUser = async (
   next: NextFunction
 ) => {
   const session_id = req.cookies?.session_id;
+  const session_token = req.cookies?.session_token;
 
-  if (!session_id) {
+  if (!session_id || !session_token) {
     return res.redirect("/access");
   }
 

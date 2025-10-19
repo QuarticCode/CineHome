@@ -11,7 +11,7 @@ userRegisterRoute.get(
   "/register",
   checkAdminPermission,
   (req: Request, res: Response) => {
-    return res.render("register", { password_error: "" });
+    return res.render("register");
   }
 );
 

@@ -13,7 +13,7 @@ export const checkAdminPermission = async (
       process.env.ADMIN_PASSWORD_NOHASH!,
       admin_permission_token
     );
-    if (!isValid) return res.render("access-page", { error: "" });
+    if (!isValid) return res.render("access-page");
     return next();
   } catch (err) {
     return res.status(500).send("Internal error");

@@ -7,7 +7,7 @@ import bcrypt from "bcryptjs";
 const userSignInRoute = Router();
 
 userSignInRoute.get("/signin", async (req: Request, res: Response) => {
-  res.render("signin", { error: "" });
+  res.render("signin");
 });
 
 userSignInRoute.post("/signin", async (req: Request, res: Response) => {

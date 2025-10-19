@@ -4,7 +4,7 @@ import bcrypt from "bcryptjs";
 const accessRoute = Router();
 
 accessRoute.get("/access", (req: Request, res: Response) => {
-  return res.render("access-page", { error: "" });
+  return res.render("access-page");
 });
 
 accessRoute.post("/access", (req: Request, res: Response) => {
@@ -19,7 +19,7 @@ accessRoute.post("/access", (req: Request, res: Response) => {
     expires: new Date(Date.now() + 90000),
   });
 
-  res.render("register", { password_error: "" });
+  res.render("register");
 });
 
 export default accessRoute;

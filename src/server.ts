@@ -6,15 +6,11 @@ const PORT = 3000;
 
 import home from "./routes/home";
 import video from "./routes/video";
-import admin from "./routes/admin";
-import userRegisterRoute from "./routes/user/user-register-route";
-import userSignInRoute from "./routes/user/user-signin-route";
 import { settings } from "./settings";
 import cookieParser from "cookie-parser";
-import userInfoRoute from "./routes/user/user-info-route";
 import accessRoute from "./routes/access-route";
-import userUpdateRoute from "./routes/user/user-update";
-import userLogout from "./routes/user/user-logout";
+import user from "./routes/user";
+import administrator from "./routes/administrator";
 
 app.use(cookieParser());
 app.use(express.urlencoded());
@@ -25,18 +21,25 @@ app.use("/media", express.static(settings.content_path));
 app.use("/css", express.static(path.join(__dirname, "../css")));
 
 // Video.js source files
-app.use("/video/js", express.static(path.join(__dirname, "../node_modules/video.js/dist/video.min.js")));
-app.use("/video/css", express.static(path.join(__dirname, "../node_modules/video.js/dist/video-js.css")));
+app.use(
+  "/video/js",
+  express.static(
+    path.join(__dirname, "../node_modules/video.js/dist/video.min.js")
+  )
+);
+app.use(
+  "/video/css",
+  express.static(
+    path.join(__dirname, "../node_modules/video.js/dist/video-js.css")
+  )
+);
 
 app.use(accessRoute);
-app.use(userSignInRoute);
-app.use(userRegisterRoute);
 app.use(home);
 app.use(video);
-app.use(userLogout);
-app.use(userInfoRoute);
-app.use(userUpdateRoute);
-app.use(admin);
+app.use(user);
+app.use(administrator);
+// app.use(megusta);
 
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`Servidor corriendo en http://localhost:${PORT}`);

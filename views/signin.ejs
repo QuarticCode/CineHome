@@ -1,12 +1,14 @@
 <%- include('partials/header') %>
 
 <section class="flex justify-center items-center">
-    <form action="/signin" method="post" class="flex flex-col sm:w-[560px] w-[340px] bg-blue-200 p-8 mt-8 rounded-2xl">
+    <form action="/user/signin" method="post" class="flex flex-col sm:w-[560px] w-[340px] bg-blue-200 p-8 mt-8 rounded-2xl">
         <label for="name">Nombre:</label>
         <input type="text" required name="name" id="name" class="bg-blue-400 rounded-2xl sm:w-[320px] w-[280px] p-2">
         <label for="name">Contrasena:</label>
         <input type="password" required name="password" id="password" class="bg-blue-400 rounded-2xl sm:w-[320px] w-[280px] p-2">
+        <% if (typeof error !== 'undefined') { %>
         <p class="text-red-600"><%= error %></p>
+        <% } %>
         <button type="submit" class="mt-4 p-1 bg-blue-400 w-[120px] rounded-2xl">Entrar</button>
     </form>
 </section>

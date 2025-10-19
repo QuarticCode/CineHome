@@ -5,10 +5,10 @@ import { checkUser } from "../middleware/checkUser";
 import { checkExpiration } from "../middleware/checkExpiration";
 import { checkIsAdmin } from "../middleware/checkIsAdmin";
 
-const admin = Router();
+const administrator = Router();
 
-admin.get(
-  "/admin",
+administrator.get(
+  "/administrator",
   checkUser,
   checkExpiration,
   checkIsAdmin,
@@ -17,8 +17,8 @@ admin.get(
   }
 );
 
-admin.post(
-  "/admin",
+administrator.post(
+  "/administrator",
   checkUser,
   checkExpiration,
   checkIsAdmin,
@@ -34,4 +34,4 @@ admin.post(
   }
 );
 
-export default admin;
+export default administrator;
