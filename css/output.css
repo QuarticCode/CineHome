@@ -230,6 +230,9 @@
   .w-\[340px\] {
     width: 340px;
   }
+  .w-\[360px\] {
+    width: 360px;
+  }
   .w-\[380px\] {
     width: 380px;
   }
@@ -419,6 +422,11 @@
       width: 320px;
     }
   }
+  .sm\:w-\[480px\] {
+    @media (width >= 40rem) {
+      width: 480px;
+    }
+  }
   .sm\:w-\[560px\] {
     @media (width >= 40rem) {
       width: 560px;
@@ -429,10 +437,22 @@
       gap: calc(var(--spacing) * 4);
     }
   }
+  .sm\:text-4xl {
+    @media (width >= 40rem) {
+      font-size: var(--text-4xl);
+      line-height: var(--tw-leading, var(--text-4xl--line-height));
+    }
+  }
   .sm\:text-lg {
     @media (width >= 40rem) {
       font-size: var(--text-lg);
       line-height: var(--tw-leading, var(--text-lg--line-height));
+    }
+  }
+  .sm\:text-xl {
+    @media (width >= 40rem) {
+      font-size: var(--text-xl);
+      line-height: var(--tw-leading, var(--text-xl--line-height));
     }
   }
 }
