@@ -14,17 +14,14 @@ userLogout.post("/logout", checkUser, async (req: Request, res: Response) => {
       .update(userTable)
       .set({ is_connected: "off" })
       .where(eq(userTable.id, session_id))
-      .returning()
-      .then((e) => {
-        return e[0];
-      });
+      .returning();
 
     res.clearCookie("session_id");
     res.clearCookie("session_token");
 
-    res.redirect(301, "/access");
+    return res.redirect(301, "/access");
   } catch (err) {
-    res.render("access-page", { error: "Internal Server Error"})
+    return res.render("access-page", { error: "Internal Server Error" });
   }
 });
 

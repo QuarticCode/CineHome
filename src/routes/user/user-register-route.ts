@@ -7,13 +7,9 @@ import { checkAdminPermission } from "../../middleware/checkAdminPermission";
 
 const userRegisterRoute = Router();
 
-userRegisterRoute.get(
-  "/register",
-  checkAdminPermission,
-  (req: Request, res: Response) => {
-    return res.render("register");
-  }
-);
+userRegisterRoute.get("/register", (req: Request, res: Response) => {
+  return res.render("register");
+});
 
 userRegisterRoute.post(
   "/register",
@@ -55,6 +51,7 @@ userRegisterRoute.post(
         "session_token",
         bcrypt.hashSync(returning_user.id.toString(), 10),
         {
+          expires: new Date(returning_user.expired_date.toString()),
           httpOnly: true,
         }
       );
