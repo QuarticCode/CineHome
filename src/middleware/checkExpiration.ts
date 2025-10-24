@@ -10,19 +10,26 @@ export const checkExpiration = async (
 ) => {
   const session_id = req.cookies?.session_id;
 
-  const user = await db
+  if (!session_id) {
+    return res.render("access-page");
+  }
+
+  const returning_user = await db
     .select()
     .from(userTable)
     .where(eq(userTable.id, session_id))
-    .limit(1)
-    .then((e) => {
-      return e[0];
-    });
+    .limit(1);
+
+  const user = returning_user[0];
+
+  if (!user) {
+    return res.render("access-page", { error: "Internal Server Error" });
+  }
 
   const now = new Date();
   const expiration = new Date(user.expired_date!);
 
-  if (expiration < now) {
+  if (expiration <= now) {
     return res.render("expired-message");
   }
 

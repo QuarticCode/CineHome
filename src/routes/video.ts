@@ -11,8 +11,8 @@ video.get(/^\/videos\/(.+)$/, checkUser, checkExpiration, (req: Request, res: Re
   const relativePath = req.params[0] as string;
   const fullPath = path.join(settings.content_path, relativePath);
 
-  if (!fs.existsSync(fullPath)) {
-    return res.status(404).send("No encontrado");
+  if (!fs.existsSync(fullPath) || !relativePath) {
+    return res.render("not-found");
   }
 
   const stat = fs.statSync(fullPath);
