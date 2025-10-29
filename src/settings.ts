@@ -1,5 +1,5 @@
 import { readFileSync, writeFile, existsSync } from "fs";
-import { IConfig } from "./types/IConfig";
+import { Config } from "./types/Config";
 import path from "path";
 
 class Settings {
@@ -13,7 +13,7 @@ class Settings {
       this.content_path = defaultPath;
       this.setPath(defaultPath);
     } else {
-      const config: IConfig = JSON.parse(readFileSync("config.json", "utf-8"));
+      const config: Config = JSON.parse(readFileSync("config.json", "utf-8"));
       const validPath = existsSync(config.path) ? config.path : defaultPath;
 
       this.content_path = validPath;

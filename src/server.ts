@@ -11,6 +11,7 @@ import cookieParser from "cookie-parser";
 import accessRoute from "./routes/access-route";
 import user from "./routes/user";
 import administrator from "./routes/administrator";
+import SettingsRoute from "./routes/setting";
 
 app.use(cookieParser());
 app.use(express.urlencoded());
@@ -39,6 +40,7 @@ app.use(home);
 app.use(video);
 app.use(user);
 app.use(administrator);
+app.use(SettingsRoute);
 
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`Servidor corriendo en http://localhost:${PORT}`);
