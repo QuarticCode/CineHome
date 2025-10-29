@@ -1,16 +1,25 @@
 <section class="flex justify-center items-center">
   <form
-    action="/administrator"
+    action="/setting/update"
     method="post"
     class="flex flex-col sm:w-[480px] w-[340px] bg-blue-200 rounded-2xl mt-8 p-8"
   >
-    <div class="flex flex-row gap-2 items-center justify-center">
-      <label for="path">Ruta de Recursos</label>
+    <div class="flex flex-col gap-2 items-center justify-center">
+      <label for="path">Cambiar ruta de Recursos</label>
+      <input
+        type="number"
+        required
+        name="id"
+        id="id"
+        placeholder="ID"
+        class="rounded-2xl p-2 bg-blue-400 text-white"
+      />
       <input
         type="text"
         required
         name="path"
         id="path"
+        placeholder="Path"
         class="rounded-2xl p-2 bg-blue-400 text-white"
       />
     </div>
