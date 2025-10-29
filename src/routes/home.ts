@@ -1,24 +1,20 @@
 import { Router, type Request, type Response } from "express";
-import fs from "fs";
-import path from "path";
-import { settings } from "../settings";
 import { checkUser } from "../middleware/checkUser";
 import { checkExpiration } from "../middleware/checkExpiration";
+import { db } from "..";
+import { videoTable } from "../db/video-schema";
 
 const home = Router();
 
-home.get("/", checkUser, checkExpiration, (req: Request, res: Response) => {
-  const contents = fs
-    .readdirSync(settings.content_path)
-    .map((name) => {
-      const itemPath = path.join(
-        settings.content_path,
-        name
-      );
-      const isDir = fs.statSync(itemPath).isDirectory();
-      return { name, type: isDir ? "folder" : "video" };
-    });
-  res.render("folder", { contents, currentPath: "" });
-});
+home.get(
+  "/",
+  checkUser,
+  checkExpiration,
+  async (req: Request, res: Response) => {
+    const videos = await db.select().from(videoTable);
+
+    res.render("folder", { videos });
+  }
+);
 
 export default home;

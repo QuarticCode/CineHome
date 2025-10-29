@@ -13,7 +13,7 @@ export async function scanAndInsert() {
   await db.delete(videoTable);
   await db
     .update(SqliteSequenceTable)
-    .set({ seq: 1 })
+    .set({ seq: 0 })
     .where(eq(SqliteSequenceTable.name, "video"));
 
   const files = fs.readdirSync(settings.content_path);
