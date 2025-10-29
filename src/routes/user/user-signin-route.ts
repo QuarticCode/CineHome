@@ -1,6 +1,6 @@
 import { Router, type Request, type Response } from "express";
 import { db } from "../..";
-import { userTable } from "../../db/schema";
+import { userTable } from "../../db/user-schema";
 import { eq } from "drizzle-orm";
 import bcrypt from "bcryptjs";
 

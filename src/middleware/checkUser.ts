@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from "express";
-import { userTable } from "../db/schema";
+import { userTable } from "../db/user-schema";
 import { db } from "..";
 import { eq } from "drizzle-orm";
 

@@ -2,7 +2,7 @@ import { Router, type Request, type Response } from "express";
 import bcrypt from "bcryptjs";
 import { User } from "../../types/User";
 import { db } from "../..";
-import { userTable } from "../../db/schema";
+import { userTable } from "../../db/user-schema";
 import { checkAdminPermission } from "../../middleware/checkAdminPermission";
 
 const userRegisterRoute = Router();
