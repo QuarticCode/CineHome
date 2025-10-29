@@ -6,20 +6,28 @@ const PORT = 3000;
 
 import home from "./routes/home";
 import video from "./routes/video";
-import { settings } from "./settings";
 import cookieParser from "cookie-parser";
 import accessRoute from "./routes/access-route";
 import user from "./routes/user";
 import administrator from "./routes/administrator";
 import SettingsRoute from "./routes/setting";
+import { LoadPaths } from "./scanner/load-paths";
 
 app.use(cookieParser());
 app.use(express.urlencoded());
 app.use(express.json());
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "../views"));
-app.use("/media", express.static(settings.content_path));
 app.use("/css", express.static(path.join(__dirname, "../css")));
+
+// Charge statics media routes
+const set_static_routes = async () => {
+  const paths = await LoadPaths();
+  paths.map((static_path) => {
+    app.use("/media", express.static(static_path.path));
+  });
+};
+set_static_routes();
 
 // Video.js source files
 app.use(

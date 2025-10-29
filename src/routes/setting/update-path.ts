@@ -1,19 +1,21 @@
 import { Router, type Request, type Response } from "express";
 import { db } from "../..";
 import { SettingsTable } from "../../db/settings-schema";
+import { eq } from "drizzle-orm";
 
 const UpdatePathRoute = Router();
 
 UpdatePathRoute.post("/update", async (req: Request, res: Response) => {
   try {
-    const { path } = req.body;
+    const { path, id } = req.body;
 
-    if (!path)
+    if (!path || !id)
       return res.render("admin", { change_path_error: "Invalid Request" });
 
     const resolve = await db
       .update(SettingsTable)
       .set({ path: path })
+      .where(eq(SettingsTable.id, id))
       .returning()
       .then((e) => {
         return e[0];

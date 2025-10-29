@@ -2,7 +2,11 @@ import fs from "fs";
 import path from "path";
 import { Video } from "../types/Video";
 
-export function GetVideosList(dirPath: string, results: Array<Video> = []) {
+export function GetVideosList(
+  dirPath: string,
+  setting_id: number,
+  results: Array<Video> = []
+) {
   const SUPPORTED = [".mp4", ".webm", ".ogg"];
   const entries = fs.readdirSync(dirPath);
 
@@ -11,7 +15,7 @@ export function GetVideosList(dirPath: string, results: Array<Video> = []) {
     const stat = fs.statSync(fullPath);
 
     if (stat.isDirectory()) {
-      GetVideosList(fullPath, results);
+      GetVideosList(fullPath, setting_id, results);
     }
 
     const ext = path.extname(entry).toLowerCase();
@@ -20,6 +24,7 @@ export function GetVideosList(dirPath: string, results: Array<Video> = []) {
     const video: Video = {
       name: path.basename(fullPath).replace(ext, ""),
       path: fullPath,
+      setting_id,
     };
 
     results.push(video);

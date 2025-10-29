@@ -1,20 +1,16 @@
-import path from "path";
 import { db } from "..";
 import { SettingsTable } from "../db/settings-schema";
 
-export async function LoadPaths(paths: string[] = []) {
+export async function LoadPaths() {
   try {
     const db_paths = await db.select().from(SettingsTable);
 
-    if (db_paths.length !== 0) {
-      db_paths.map((e) => {
-        paths.push(e.path);
-      });
-      return paths;
+    if (!db_paths || db_paths.length === 0) {
+      return [];
     }
 
-    return paths;
+    return db_paths;
   } catch (err) {
-    console.log(err);
+    return [];
   }
 }

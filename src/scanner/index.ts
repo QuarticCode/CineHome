@@ -1,10 +1,10 @@
 import { db } from "..";
 import { eq } from "drizzle-orm";
-import { settings } from "../settings";
 import { SqliteSequenceTable } from "../db/sqlite-schema";
 import { videoTable } from "../db/video-schema";
 import { Video } from "../types/Video";
 import { GetVideosList } from "./get-videos-list";
+import { LoadPaths } from "./load-paths";
 
 export async function scanAndInsert() {
   await db.delete(videoTable);
@@ -13,10 +13,14 @@ export async function scanAndInsert() {
     .set({ seq: 0 })
     .where(eq(SqliteSequenceTable.name, "video"));
 
-  const videos: Array<Video> = GetVideosList(settings.content_path);
+  const settings_paths = await LoadPaths();
 
-  videos.map(async (video) => {
-    await db.insert(videoTable).values(video);
+  settings_paths.map((setting) => {
+    const videos: Array<Video> = GetVideosList(setting.path, setting.id);
+
+    videos.map(async (video) => {
+      await db.insert(videoTable).values(video);
+    });
   });
 
   console.log("✅ Videos escaneados e insertados");
