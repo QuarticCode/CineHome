@@ -19,7 +19,10 @@ export async function scanAndInsert() {
     const videos: Array<Video> = GetVideosList(setting.path, setting.id);
 
     videos.map(async (video) => {
-      await db.insert(videoTable).values(video);
+      await db.insert(videoTable).values({
+        ...video,
+        path: video.path.replace(setting.path, ""),
+      });
     });
   });
 
