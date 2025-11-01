@@ -33,7 +33,7 @@ export function GetVideosList(
 
     return results;
   } catch (err) {
-    console.log(err);
+    console.log(`-------> ${err}`);
     return [];
   }
 }

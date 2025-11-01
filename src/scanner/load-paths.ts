@@ -11,7 +11,7 @@ export async function LoadPaths() {
 
     return db_paths;
   } catch (err) {
-    console.log(err);
+    console.log(`-------> ${err}`);
     return [];
   }
 }
