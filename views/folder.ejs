@@ -1,12 +1,17 @@
 <%- include('partials/header.ejs') %>
 
 <section class="p-6 flex flex-col gap-8">
-  <ul >
-    <% videos.forEach(item => { %>
-      <li><a href="/videos/<%= item.id %>">🎬 <%= item.name %></a></li>
-    <% }) %>
+  <%- include('partials/search-video.ejs') %>
+  <ul>
+    <% if(videos.length !== 0 ) { %> <% videos.forEach(item => { %>
+    <li class="m-2 p-2 bg-blue-100 rounded-2xl"><a href="/videos/<%= item.id %>">🎬 <%= item.name %></a></li>
+    <% }) %> <% } %> 
+    <% if(videos.length === 0 ) { %>
+      <h1 class="text-red-500 font-semibold text-xl text-center mt-8">
+        Video not found.
+      </h1>
+    <% } %>
   </ul>
 </section>
-
 
 <%- include('partials/footer.ejs') %>
