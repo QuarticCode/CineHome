@@ -7,28 +7,33 @@ export function GetVideosList(
   setting_id: number,
   results: Array<Video> = []
 ) {
-  const SUPPORTED = [".mp4", ".webm", ".ogg"];
-  const entries = fs.readdirSync(dirPath);
+  try {
+    const SUPPORTED = [".mp4", ".webm", ".ogg"];
+    const entries = fs.readdirSync(dirPath);
 
-  for (const entry of entries) {
-    const fullPath = path.join(dirPath, entry);
-    const stat = fs.statSync(fullPath);
+    for (const entry of entries) {
+      const fullPath = path.join(dirPath, entry);
+      const stat = fs.statSync(fullPath);
 
-    if (stat.isDirectory()) {
-      GetVideosList(fullPath, setting_id, results);
+      if (stat.isDirectory()) {
+        GetVideosList(fullPath, setting_id, results);
+      }
+
+      const ext = path.extname(entry).toLowerCase();
+      if (!SUPPORTED.includes(ext)) continue;
+
+      const video: Video = {
+        name: path.basename(fullPath).replace(ext, ""),
+        path: fullPath,
+        setting_id,
+      };
+
+      results.push(video);
     }
 
-    const ext = path.extname(entry).toLowerCase();
-    if (!SUPPORTED.includes(ext)) continue;
-
-    const video: Video = {
-      name: path.basename(fullPath).replace(ext, ""),
-      path: fullPath,
-      setting_id,
-    };
-
-    results.push(video);
+    return results;
+  } catch (err) {
+    console.log(err);
+    return [];
   }
-
-  return results;
 }
