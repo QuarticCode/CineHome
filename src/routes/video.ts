@@ -12,24 +12,28 @@ video.get(
   checkUser,
   checkExpiration,
   async (req: Request, res: Response) => {
-    const id = req.params[0];
+    try {
+      const id = req.params[0];
 
-    const video = await db
-      .select()
-      .from(videoTable)
-      .where(eq(videoTable.id, Number.parseInt(id)))
-      .then((e) => {
-        return e[0];
+      if (!id) throw new Error();
+
+      const video = await db
+        .select()
+        .from(videoTable)
+        .where(eq(videoTable.id, Number.parseInt(id)))
+        .then((e) => {
+          return e[0];
+        });
+
+      if (!video) throw new Error();
+
+      res.render("watch", {
+        videoPath: video.path,
+        filename: video.name,
       });
-
-    if (!video) {
-      return res.render("not-found");
+    } catch (err) {
+      return res.status(500).render("not-found");
     }
-
-    res.render("watch", {
-      videoPath: video.path,
-      filename: video.name,
-    });
   }
 );
 

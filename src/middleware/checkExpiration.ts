@@ -30,7 +30,7 @@ export const checkExpiration = async (
   const expiration = new Date(user.expired_date!);
 
   if (expiration <= now) {
-    return res.render("expired-message");
+    return res.render("messages/expired-message");
   }
 
   next();

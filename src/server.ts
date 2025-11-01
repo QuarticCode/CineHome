@@ -17,7 +17,7 @@ app.use(cookieParser());
 app.use(express.urlencoded());
 app.use(express.json());
 app.set("view engine", "ejs");
-app.set("views", path.join(__dirname, "../views"));
+app.set("views", path.join(__dirname, "./views"));
 app.use("/css", express.static(path.join(__dirname, "../css")));
 
 // Charge statics media routes
