@@ -2,6 +2,8 @@ import { Router, type Request, type Response } from "express";
 import { db } from "../..";
 import { SettingsTable } from "../../db/settings-schema";
 import { Setting } from "../../types/Setting";
+import { userTable } from "../../db/user-schema";
+import { LoadPaths } from "../../scanner/load-paths";
 
 const AddPathRoute = Router();
 
@@ -9,8 +11,7 @@ AddPathRoute.post("/add", async (req: Request, res: Response) => {
   try {
     const { path } = req.body;
 
-    if (!path)
-      return res.render("admin", { change_path_error: "Invalid Request" });
+    if (!path) throw new Error("Invalid Request");
 
     const setting: Setting = {
       path,
@@ -24,13 +25,14 @@ AddPathRoute.post("/add", async (req: Request, res: Response) => {
         return e[0];
       });
 
-    if (!resolve)
-      return res.render("admin", { change_path_error: "Invalid Insert Data" });
+    if (!resolve) throw new Error("Invalid Request");
 
-    res.render("admin");
+    return res.redirect("/administrator");
   } catch (err) {
     console.log(err);
-    res.render("admin", { change_path_error: "Internal Server Error" });
+    const users = await db.select().from(userTable);
+    const routes = await LoadPaths();
+    return res.render("admin", { routes, users, change_path_error: err });
   }
 });
 

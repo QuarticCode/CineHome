@@ -2,26 +2,28 @@ import { Router, type Request, type Response } from "express";
 import { db } from "../..";
 import { userTable } from "../../db/user-schema";
 import { eq } from "drizzle-orm";
+import { LoadPaths } from "../../scanner/load-paths";
 
 const deleteUser = Router();
 
 deleteUser.post("/delete", async (req: Request, res: Response) => {
   try {
-    const { name } = req.body;
+    const { id } = req.body;
 
     const returning_user = await db
       .delete(userTable)
-      .where(eq(userTable.name, name))
+      .where(eq(userTable.id, id))
       .limit(1)
       .returning();
 
-    if (!returning_user) {
-      throw new Error();
-    }
+    if (!returning_user) throw new Error("Invalid User");
 
-    return res.render("admin");
+    return res.redirect("/administrator");
   } catch (err) {
-    return res.render("admin", { delete_error: "Invalid User" });
+    console.log(err);
+    const users = await db.select().from(userTable);
+    const routes = await LoadPaths();
+    return res.render("admin", { routes, users, delete_error: err });
   }
 });
 

@@ -3,30 +3,43 @@ import { db } from "../..";
 import { userTable } from "../../db/user-schema";
 import { eq } from "drizzle-orm";
 import { checkIsAdmin } from "../../middleware/checkIsAdmin";
+import { LoadPaths } from "../../scanner/load-paths";
 
 const userUpdateRoute = Router();
 
-userUpdateRoute.post("/update", checkIsAdmin, async (req: Request, res: Response) => {
-  const { name, new_expiration_date } = req.body;
+userUpdateRoute.post(
+  "/update",
+  checkIsAdmin,
+  async (req: Request, res: Response) => {
+    try {
+      const { id, new_expiration_date } = req.body;
 
-  const user = await db
-    .select()
-    .from(userTable)
-    .where(eq(userTable.name, name))
-    .limit(1)
-    .then((e) => {
-      return e[0];
-    });
+      const user = await db
+        .select()
+        .from(userTable)
+        .where(eq(userTable.id, id))
+        .limit(1);
 
-  if (!user) {
-    return res.render("admin", { error_user_date_expiration: "User not found!" });
+      if (!user[0]) throw new Error();
+
+      const resolve = await db
+        .update(userTable)
+        .set({ expired_date: new_expiration_date })
+        .where(eq(userTable.id, id))
+        .returning();
+
+      res.json({ ...resolve, Ok: true });
+    } catch (err) {
+      console.log(err);
+      const users = await db.select().from(userTable);
+      const routes = await LoadPaths();
+      return res.render("admin", {
+        routes,
+        users,
+        error_user_date_expiration: "User not found!",
+      });
+    }
   }
-
-  const resolve = await db.update(userTable)
-    .set({ expired_date: new_expiration_date })
-    .where(eq(userTable.name, name)).returning()
-
-  res.json({ ...resolve, Ok: true });
-});
+);
 
 export default userUpdateRoute;

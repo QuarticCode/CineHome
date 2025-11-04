@@ -1,19 +1,13 @@
-<section class="flex justify-center items-center">
-  <form
-    action="/setting/update"
-    method="post"
-    class="flex flex-col sm:w-[480px] w-[340px] bg-blue-200 rounded-2xl mt-8 p-8"
-  >
-    <div class="flex flex-col gap-2 items-center justify-center">
-      <label for="path">Cambiar ruta de Recursos</label>
-      <input
-        type="number"
-        required
-        name="id"
-        id="id"
-        placeholder="ID"
-        class="rounded-2xl p-2 bg-blue-400 text-white"
-      />
+<div class="flex flex-col mt-8 justify-center items-center">
+  <h1 class="sm:text-xl text-lg font-bold">Update Disks Paths</h1>
+  <section class="flex justify-center items-center">
+    <form
+      action="/setting/update"
+      method="post"
+      class="flex flex-col sm:w-[480px] w-[340px] bg-blue-200 rounded-2xl mt-8 p-8"
+    >
+      <%- include('selectors/select-path.ejs') %>
+      <label for="path">New Path</label>
       <input
         type="text"
         required
@@ -22,15 +16,15 @@
         placeholder="Path"
         class="rounded-2xl p-2 bg-blue-400 text-white"
       />
-    </div>
-    <% if (typeof change_path_error !== 'undefined') { %>
-    <p class="text-red-600"><%= change_path_error %></p>
-    <% } %>
-    <button
-      type="submit"
-      class="bg-green-600 mt-4 p-1 rounded-2xl text-white w-[120px]"
-    >
-      Enviar
-    </button>
-  </form>
-</section>
+      <% if (typeof change_path_error !== 'undefined') { %>
+      <p class="text-red-600"><%= change_path_error %></p>
+      <% } %>
+      <button
+        type="submit"
+        class="bg-green-600 mt-4 p-1 rounded-2xl text-white w-[120px]"
+      >
+        Enviar
+      </button>
+    </form>
+  </section>
+</div>

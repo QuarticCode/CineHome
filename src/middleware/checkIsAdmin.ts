@@ -9,13 +9,13 @@ export const checkIsAdmin = async (
   const session_admin_token = req.cookies?.session_admin_token;
 
   if (
-    !session_admin_token &&
+    !session_admin_token ||
     !bcrypt.compareSync(
       session_admin_token,
       process.env.ADMIN_PASSWORD as string
     )
   ) {
-    res.render("folder");
+    return res.redirect("/");
   }
 
   next();

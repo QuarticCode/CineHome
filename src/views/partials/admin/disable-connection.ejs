@@ -1,13 +1,8 @@
 <div class="flex flex-col mt-8 justify-center items-center">
-    <h1 class="sm:text-xl text-lg font-bold">Cerrar Session</h1>
+    <h1 class="sm:text-xl text-lg font-bold">Force User Logout</h1>
     <section class="flex justify-center items-center">
         <form action="/setting/disconnect" method="post" class="flex flex-col sm:w-[480px] w-[340px] bg-blue-200 rounded-2xl mt-8 p-8">
-            <select name="id" id="id" class="rounded-2xl p-2 bg-blue-400 text-white">
-                <% users.forEach(user => { %>
-                        <option value=<%=user.id%> > <%=user.name%> </option>
-                <% }); %>
-                <button type="submit">Enviar</button>
-            </select>
+            <%- include('selectors/select-user.ejs') %>
             <button
                 type="submit"
                 class="bg-green-600 mt-4 p-1 rounded-2xl text-white w-[120px]"

@@ -2,6 +2,8 @@ import { Router, type Request, type Response } from "express";
 import { db } from "../..";
 import { SettingsTable } from "../../db/settings-schema";
 import { eq } from "drizzle-orm";
+import { userTable } from "../../db/user-schema";
+import { LoadPaths } from "../../scanner/load-paths";
 
 const DeletePathRoute = Router();
 
@@ -9,8 +11,7 @@ DeletePathRoute.post("/delete", async (req: Request, res: Response) => {
   try {
     const { id } = req.body;
 
-    if (!id)
-      return res.render("admin", { change_path_error: "Invalid Request" });
+    if (!id) throw new Error("Invalid Request");
 
     const resolve = await db
       .delete(SettingsTable)
@@ -20,13 +21,14 @@ DeletePathRoute.post("/delete", async (req: Request, res: Response) => {
         return e[0];
       });
 
-    if (!resolve)
-      return res.render("admin", { change_path_error: "Invalid Delete Data" });
+    if (!resolve) throw new Error("Invalid Delete Data");
 
-    res.render("admin");
+    return res.redirect("/administrator");
   } catch (err) {
     console.log(err);
-    res.render("admin", { change_path_error: "Internal Server Error" });
+    const users = await db.select().from(userTable);
+    const routes = await LoadPaths();
+    return res.render("admin", { routes, users, delete_error: err });
   }
 });
 

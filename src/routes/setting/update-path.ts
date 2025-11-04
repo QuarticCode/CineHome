@@ -2,6 +2,8 @@ import { Router, type Request, type Response } from "express";
 import { db } from "../..";
 import { SettingsTable } from "../../db/settings-schema";
 import { eq } from "drizzle-orm";
+import { LoadPaths } from "../../scanner/load-paths";
+import { userTable } from "../../db/user-schema";
 
 const UpdatePathRoute = Router();
 
@@ -9,25 +11,22 @@ UpdatePathRoute.post("/update", async (req: Request, res: Response) => {
   try {
     const { path, id } = req.body;
 
-    if (!path || !id)
-      return res.render("admin", { change_path_error: "Invalid Request" });
+    if (!path || !id) throw new Error("Bad Request");
 
     const resolve = await db
       .update(SettingsTable)
       .set({ path: path })
       .where(eq(SettingsTable.id, id))
-      .returning()
-      .then((e) => {
-        return e[0];
-      });
+      .returning();
 
-    if (!resolve)
-      return res.render("admin", { change_path_error: "Invalid Update Data" });
+    if (!resolve[0]) throw new Error("Invalid Update Data");
 
-    res.render("admin");
+    res.redirect("/administrator");
   } catch (err) {
     console.log(err);
-    res.render("admin", { change_path_error: "Internal Server Error" });
+    const users = await db.select().from(userTable);
+    const routes = await LoadPaths();
+    return res.render("admin", { routes, users, delete_error: err });
   }
 });
 

@@ -1,19 +1,12 @@
 <div class="flex flex-col mt-8 justify-center items-center">
-  <h1 class="sm:text-xl text-lg font-bold">Cambio de Fecha de expiracion de usuario</h1>
+  <h1 class="sm:text-xl text-lg font-bold">Update Expiration Date</h1>
   <section class="flex justify-center items-center">
     <form
       action="/user/update"
       method="post"
       class="flex flex-col sm:w-[480px] w-[340px] bg-blue-200 rounded-2xl mt-8 p-8"
     >
-      <label for="name">User</label>
-      <input
-        type="text"
-        required
-        name="name"
-        id="name"
-        class="rounded-2xl p-2 bg-blue-400 text-white"
-      />
+      <%- include('selectors/select-user.ejs') %>
       <label for="new_expiration_date">New Expiration Date</label>
       <input
         type="date"
