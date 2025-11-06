@@ -7,6 +7,7 @@ import { GetVideosList } from "./get-videos-list";
 import { LoadPaths } from "./load-paths";
 import path from "path";
 import { generateThumbnails } from "./generate-thumbnails";
+import { deleteUnusedThumbnail } from "./delete-unused-thumbnail";
 
 export async function scanAndInsert() {
   await db.delete(videoTable);
@@ -27,11 +28,13 @@ export async function scanAndInsert() {
 
       await db.insert(videoTable).values({
         ...video,
-        thumnail: thumbnail_path.replace(thumbnail, ""),
+        thumbnail: thumbnail_path.replace(thumbnail, ""),
         path: video.path.replace(setting.path, ""),
       });
     });
   });
+
+  await deleteUnusedThumbnail();
 
   console.log("✅ Videos escaneados e insertados");
 }

@@ -15,8 +15,6 @@ home.get(
   async (req: Request, res: Response) => {
     const videos = await db.select().from(videoTable);
 
-    console.log(`-> ${videos[0].thumnail}`)
-
     res.render("folder", { videos });
   }
 );

@@ -5,5 +5,5 @@ export const videoTable = sqliteTable("video", {
   name: text().notNull(),
   path: text().notNull(),
   setting_id: int().notNull(),
-  thumnail: text().notNull(),
+  thumbnail: text().notNull(),
 });

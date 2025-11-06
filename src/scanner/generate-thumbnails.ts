@@ -3,7 +3,7 @@ import fs from "fs";
 
 export function generateThumbnails(inputPath: string, outputPath: string) {
   try {
-    if (fs.existsSync(outputPath)) throw new Error("Archivo ya existe");
+    if (fs.existsSync(outputPath)) return;
     execSync(
       `ffmpeg -i "${inputPath}" -ss 00:00:05 -frames:v 1 "${outputPath}"`
     );
