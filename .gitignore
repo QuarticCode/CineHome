@@ -14,6 +14,8 @@ dist/
 # Public root, experimental folder
 public/videos/*
 !public/videos/.gitignore
+public/thumbnails/*
+!public/thumbnails/.gitignore
 
 # Config file
 config.json

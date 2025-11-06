@@ -26,6 +26,7 @@ export function GetVideosList(
         name: path.basename(fullPath).replace(ext, ""),
         path: fullPath,
         setting_id,
+        thumbnail: "",
       };
 
       results.push(video);

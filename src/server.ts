@@ -27,6 +27,7 @@ const set_static_routes = async () => {
     app.use("/media", express.static(static_path.path));
   });
 };
+app.use("/thumbnails", express.static(path.join(__dirname, "..\\public\\thumbnails")));
 set_static_routes();
 
 // Video.js source files
