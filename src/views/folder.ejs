@@ -1,15 +1,15 @@
 <%- include('partials/header.ejs') %>
 
-<section class="p-6 flex flex-col gap-8">
+<section class="p-6 flex flex-col gap-8 justify-center">
   <%- include('partials/search-video.ejs') %>
-  <ul class="flex flex-col gap-4">
+  <ul class="flex md:flex-row flex-col flex-wrap gap-4">
     <% if(videos.length !== 0 ) { %> <% videos.forEach(item => { %>
-    <a href="/videos/<%= item.id %>">
-      <li class="flex md:flex-row flex-col-reverse gap-4 m-2 p-2 bg-blue-300 rounded-2xl">
+    <a href="/videos/<%= item.id %>" class="bg-blue-300 md:w-[340px] w-[300px] rounded-2xl">
+      <li class="flex flex-col gap-4 m-2 p-2">
         <img
           src="/thumbnails/<%= item.thumbnail %>"
           alt="thumbnail video"
-          class="rounded-xl w-[480px]"
+          class="rounded-xl md:w-[340px] w-[300px]"
         />
         <h1 class="text-xl font-semibold p-2"> <%= item.name %></h1>
       </li>

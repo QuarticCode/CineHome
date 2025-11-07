@@ -220,8 +220,11 @@
   .table {
     display: table;
   }
-  .h-72 {
-    height: calc(var(--spacing) * 72);
+  .h-\[360px\] {
+    height: 360px;
+  }
+  .h-\[460px\] {
+    height: 460px;
   }
   .h-\[480px\] {
     height: 480px;
@@ -229,38 +232,26 @@
   .w-10 {
     width: calc(var(--spacing) * 10);
   }
-  .w-80 {
-    width: calc(var(--spacing) * 80);
-  }
   .w-\[120px\] {
     width: 120px;
   }
   .w-\[240px\] {
     width: 240px;
   }
-  .w-\[250px\] {
-    width: 250px;
-  }
   .w-\[280px\] {
     width: 280px;
+  }
+  .w-\[300px\] {
+    width: 300px;
   }
   .w-\[340px\] {
     width: 340px;
   }
+  .w-\[360px\] {
+    width: 360px;
+  }
   .w-\[480px\] {
     width: 480px;
-  }
-  .w-full {
-    width: 100%;
-  }
-  .max-w-20 {
-    max-width: calc(var(--spacing) * 20);
-  }
-  .min-w-20 {
-    min-width: calc(var(--spacing) * 20);
-  }
-  .min-w-80 {
-    min-width: calc(var(--spacing) * 80);
   }
   .border-collapse {
     border-collapse: collapse;
@@ -280,6 +271,9 @@
   .flex-row {
     flex-direction: row;
   }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
   .items-center {
     align-items: center;
   }
@@ -294,9 +288,6 @@
   }
   .justify-evenly {
     justify-content: space-evenly;
-  }
-  .gap-2 {
-    gap: calc(var(--spacing) * 2);
   }
   .gap-4 {
     gap: calc(var(--spacing) * 4);
@@ -313,9 +304,6 @@
   .border {
     border-style: var(--tw-border-style);
     border-width: 1px;
-  }
-  .border-blue-50 {
-    border-color: var(--color-blue-50);
   }
   .bg-blue-100 {
     background-color: var(--color-blue-100);
@@ -344,17 +332,8 @@
   .bg-green-600 {
     background-color: var(--color-green-600);
   }
-  .bg-purple-500 {
-    background-color: var(--color-purple-500);
-  }
   .bg-red-600 {
     background-color: var(--color-red-600);
-  }
-  .bg-red-800 {
-    background-color: var(--color-red-800);
-  }
-  .bg-slate-400 {
-    background-color: var(--color-slate-400);
   }
   .p-1 {
     padding: calc(var(--spacing) * 1);
@@ -505,6 +484,21 @@
   .md\:w-80 {
     @media (width >= 48rem) {
       width: calc(var(--spacing) * 80);
+    }
+  }
+  .md\:w-\[340px\] {
+    @media (width >= 48rem) {
+      width: 340px;
+    }
+  }
+  .md\:flex-col {
+    @media (width >= 48rem) {
+      flex-direction: column;
+    }
+  }
+  .md\:flex-col-reverse {
+    @media (width >= 48rem) {
+      flex-direction: column-reverse;
     }
   }
   .md\:flex-row {
