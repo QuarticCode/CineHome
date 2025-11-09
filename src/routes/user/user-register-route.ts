@@ -7,9 +7,13 @@ import { checkAdminPermission } from "../../middleware/checkAdminPermission";
 
 const userRegisterRoute = Router();
 
-userRegisterRoute.get("/register", (req: Request, res: Response) => {
-  return res.render("register");
-});
+userRegisterRoute.get(
+  "/register",
+  checkAdminPermission,
+  (req: Request, res: Response) => {
+    return res.render("register");
+  }
+);
 
 userRegisterRoute.post(
   "/register",

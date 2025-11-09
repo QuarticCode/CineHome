@@ -2,13 +2,11 @@ import { Router, type Request, type Response } from "express";
 import { db } from "../..";
 import { userTable } from "../../db/user-schema";
 import { eq } from "drizzle-orm";
-import { checkUser } from "../../middleware/checkUser";
 
 const userInfoRoute = Router();
 
 userInfoRoute.get(
   "/account",
-  checkUser,
   async (req: Request, res: Response) => {
     const id = req.cookies?.session_id;
     const user = await db

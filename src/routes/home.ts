@@ -4,7 +4,6 @@ import { checkExpiration } from "../middleware/checkExpiration";
 import { db } from "..";
 import { videoTable } from "../db/video-schema";
 import { like } from "drizzle-orm";
-import video from "./video";
 
 const home = Router();
 

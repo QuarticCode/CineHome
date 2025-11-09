@@ -2,6 +2,10 @@
 
 Server el cual nos carga una ruta local (o varias) y se encarga de renderizar componentes que representan cada video (compatible con la web) alojados a partir de la ruta padre establecida.
 
+# Requesitos
+
+Tener instalado en la herramienta FFmpeg y tenerlo en las variables de entorno del sistema, necesaria para el funcionamiento correcto del server.
+
 # Database
 
 Como ORM se usa Drizzle, el cual nos ayuda a comunicarnos con la DB (Sqlite), a su vez se usan cuatro schemas necesarios, los cuales son:

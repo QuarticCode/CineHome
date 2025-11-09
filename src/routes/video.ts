@@ -8,12 +8,12 @@ import { eq } from "drizzle-orm";
 const video = Router();
 
 video.get(
-  /^\/videos\/(.+)$/,
+  `/videos/:id`,
   checkUser,
   checkExpiration,
   async (req: Request, res: Response) => {
     try {
-      const id = req.params[0];
+      const id = req.params.id;
 
       if (!id) throw new Error();
 

@@ -6,7 +6,7 @@ import { eq } from "drizzle-orm";
 
 const userLogout = Router();
 
-userLogout.post("/logout", checkUser, async (req: Request, res: Response) => {
+userLogout.post("/logout", async (req: Request, res: Response) => {
   try {
     const session_id = req.cookies?.session_id;
 
@@ -15,6 +15,8 @@ userLogout.post("/logout", checkUser, async (req: Request, res: Response) => {
       .set({ is_connected: "off" })
       .where(eq(userTable.id, session_id))
       .returning();
+
+    if (!resolve) throw new Error();
 
     res.clearCookie("session_id");
     res.clearCookie("session_token");
