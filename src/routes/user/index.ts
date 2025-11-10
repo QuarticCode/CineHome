@@ -9,13 +9,14 @@ import { checkUser } from "../../middleware/checkUser";
 
 const user = Router();
 
+user.use("/user", userSignInRoute);
+
 user.use("/user", checkUser);
 
 user.use("/user", deleteUser);
 user.use("/user", userInfoRoute);
 user.use("/user", userLogout);
 user.use("/user", userRegisterRoute);
-user.use("/user", userSignInRoute);
 user.use("/user", userUpdateRoute);
 
 export default user;
