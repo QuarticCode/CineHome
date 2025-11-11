@@ -3,7 +3,7 @@ import { db } from "../..";
 import { userTable } from "../../db/user-schema";
 import { eq } from "drizzle-orm";
 import { checkIsAdmin } from "../../middleware/checkIsAdmin";
-import { LoadPaths } from "../../scanner/load-paths";
+import { LoadPaths } from "../../scanner/paths/load-paths";
 
 const userUpdateRoute = Router();
 

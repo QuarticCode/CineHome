@@ -3,7 +3,7 @@ import { db } from "../..";
 import { SettingsTable } from "../../db/settings-schema";
 import { Setting } from "../../types/Setting";
 import { userTable } from "../../db/user-schema";
-import { LoadPaths } from "../../scanner/load-paths";
+import { LoadPaths } from "../../scanner/paths/load-paths";
 
 const AddPathRoute = Router();
 

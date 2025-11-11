@@ -2,12 +2,9 @@ import { db } from "..";
 import { eq } from "drizzle-orm";
 import { SqliteSequenceTable } from "../db/sqlite-schema";
 import { videoTable } from "../db/video-schema";
-import { Video } from "../types/Video";
-import { GetVideosList } from "./get-videos-list";
-import { LoadPaths } from "./load-paths";
-import path from "path";
-import { generateThumbnails } from "./generate-thumbnails";
-import { deleteUnusedThumbnail } from "./delete-unused-thumbnail";
+import { deleteUnusedThumbnail } from "./thumbnails/delete-unused-thumbnail";
+import { GenerateVideos } from "./videos/generate-videos";
+import { GenerateSeries } from "./series/generate-series";
 
 export async function scanAndInsert() {
   await db.delete(videoTable);
@@ -16,25 +13,11 @@ export async function scanAndInsert() {
     .set({ seq: 0 })
     .where(eq(SqliteSequenceTable.name, "video"));
 
-  const settings_paths = await LoadPaths();
+  await GenerateVideos();
 
-  settings_paths.map((setting) => {
-    const videos: Array<Video> = GetVideosList(setting.path, setting.id);
-    const thumbnail = path.join(__dirname, "../../public/thumbnails");
+  await GenerateSeries();
 
-    videos.map(async (video) => {
-      const thumbnail_path = `${thumbnail}\\${video.name}.webp`;
-      generateThumbnails(video.path, thumbnail_path);
-
-      await db.insert(videoTable).values({
-        ...video,
-        thumbnail: thumbnail_path.replace(thumbnail, ""),
-        path: video.path.replace(setting.path, ""),
-      });
-    });
-  });
-
-  await deleteUnusedThumbnail();
+  // await deleteUnusedThumbnail();
 
   console.log("✅ Videos escaneados e insertados");
 }

@@ -2,7 +2,7 @@ import { Router, type Request, type Response } from "express";
 import { db } from "../..";
 import { SettingsTable } from "../../db/settings-schema";
 import { eq } from "drizzle-orm";
-import { LoadPaths } from "../../scanner/load-paths";
+import { LoadPaths } from "../../scanner/paths/load-paths";
 import { userTable } from "../../db/user-schema";
 
 const UpdatePathRoute = Router();
