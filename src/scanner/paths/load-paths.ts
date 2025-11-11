@@ -1,5 +1,5 @@
-import { db } from "..";
-import { SettingsTable } from "../db/settings-schema";
+import { db } from "../..";
+import { SettingsTable } from "../../db/settings-schema";
 
 export async function LoadPaths() {
   try {

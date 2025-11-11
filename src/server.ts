@@ -11,7 +11,9 @@ import accessRoute from "./routes/access-route";
 import user from "./routes/user";
 import administrator from "./routes/administrator";
 import SettingsRoute from "./routes/setting";
-import { LoadPaths } from "./scanner/load-paths";
+import { LoadPaths } from "./scanner/paths/load-paths";
+import { LoadSeries } from "./scanner/series/load-series";
+import SeriesRoute from "./routes/series";
 
 app.use(cookieParser());
 app.use(express.urlencoded());
@@ -23,11 +25,23 @@ app.use("/css", express.static(path.join(__dirname, "../css")));
 // Charge statics media routes
 const set_static_routes = async () => {
   const paths = await LoadPaths();
+  const series_path = await LoadSeries();
+
   paths.map((static_path) => {
     app.use("/media", express.static(static_path.path));
   });
+
+  series_path.map((static_serie_path) => {
+    app.use(
+      `/serie/${static_serie_path.id}`,
+      express.static(static_serie_path.src)
+    );
+  });
 };
-app.use("/thumbnails", express.static(path.join(__dirname, "..\\public\\thumbnails")));
+app.use(
+  "/thumbnails",
+  express.static(path.join(__dirname, "..\\public\\thumbnails"))
+);
 set_static_routes();
 
 // Video.js source files
@@ -50,6 +64,7 @@ app.use(video);
 app.use(user);
 app.use(administrator);
 app.use(SettingsRoute);
+app.use(SeriesRoute);
 
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`Servidor corriendo en http://localhost:${PORT}`);

@@ -2,7 +2,7 @@ import { Router, type Request, type Response } from "express";
 import { db } from "../..";
 import { userTable } from "../../db/user-schema";
 import { eq } from "drizzle-orm";
-import { LoadPaths } from "../../scanner/load-paths";
+import { LoadPaths } from "../../scanner/paths/load-paths";
 
 const DisconnectUser = Router();
 

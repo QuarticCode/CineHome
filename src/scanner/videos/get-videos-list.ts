@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { Video } from "../types/Video";
+import { Video } from "../../types/Video";
 
 export function GetVideosList(
   dirPath: string,

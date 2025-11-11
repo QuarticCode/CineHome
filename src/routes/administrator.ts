@@ -2,7 +2,7 @@ import { Router, type Response, type Request } from "express";
 import { checkUser } from "../middleware/checkUser";
 import { checkExpiration } from "../middleware/checkExpiration";
 import { checkIsAdmin } from "../middleware/checkIsAdmin";
-import { LoadPaths } from "../scanner/load-paths";
+import { LoadPaths } from "../scanner/paths/load-paths";
 import { db } from "..";
 import { userTable } from "../db/user-schema";
 
