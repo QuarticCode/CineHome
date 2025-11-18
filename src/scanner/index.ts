@@ -17,7 +17,7 @@ export async function scanAndInsert() {
 
   await GenerateSeries();
 
-  // await deleteUnusedThumbnail();
+  await deleteUnusedThumbnail();
 
   console.log("✅ Videos escaneados e insertados");
 }
