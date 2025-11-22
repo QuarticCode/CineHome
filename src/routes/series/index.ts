@@ -9,7 +9,7 @@ const SeriesRoute = Router();
 
 SeriesRoute.use(checkUser, checkExpiration);
 SeriesRoute.use("/serie", GetSerie);
-SeriesRoute.use("serie", DeleteSerieRoute);
+SeriesRoute.use("/serie", DeleteSerieRoute);
 SeriesRoute.use("/serie", AddSerieRoute);
 SeriesRoute.use("/serie", SerieRoute);
 

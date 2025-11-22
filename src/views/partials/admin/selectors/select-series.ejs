@@ -1,0 +1,5 @@
+<select name="id" id="id" class="rounded-2xl p-2 bg-blue-400 text-white">
+<% series.forEach(item => { %>
+    <option value=<%=item.id%> > <%=item.name%> </option>
+<% }) %>
+</select>

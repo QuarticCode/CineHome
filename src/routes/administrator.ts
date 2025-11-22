@@ -5,6 +5,7 @@ import { checkIsAdmin } from "../middleware/checkIsAdmin";
 import { LoadPaths } from "../scanner/paths/load-paths";
 import { db } from "..";
 import { userTable } from "../db/user-schema";
+import { seriesTable } from "../db/series-schema";
 
 const administrator = Router();
 
@@ -17,8 +18,9 @@ administrator.get(
     try {
       const routes = await LoadPaths();
       const users = await db.select().from(userTable);
+      const series = await db.select().from(seriesTable);
 
-      return res.render("admin", { routes, users });
+      return res.render("admin", { routes, users, series });
     } catch (err) {
       return res.redirect(200, "/");
     }
