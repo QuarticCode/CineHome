@@ -3,7 +3,14 @@
 <section class="p-6 flex flex-col gap-8 justify-center">
     <% if(series.length !== 0 ) { %> <% series.forEach(item => { %>
     <a href="/serie/<%= item.id %>" class="bg-blue-300 md:w-[340px] w-[300px] rounded-2xl">
+        <li class="flex flex-col gap-4 m-2 p-2">
+        <img
+          src="/thumbnails/<%= item.thumbnail %>"
+          alt="thumbnail video"
+          class="rounded-xl md:w-[340px] w-[300px]"
+        />
         <h1 class="text-xl font-semibold p-2"> <%= item.name %></h1>
+      </li>
       <% }) %>
     </a>
     <% } %> <% if(series.length === 0 ) { %>

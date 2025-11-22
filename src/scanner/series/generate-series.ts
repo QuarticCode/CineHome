@@ -45,6 +45,13 @@ export async function GenerateSeries() {
           .update(seriesTable)
           .set({ videos: JSON.stringify(videos_id) })
           .where(eq(seriesTable.id, serie.id));
+          
+        await db
+          .update(seriesTable)
+          .set({
+            thumbnail: thumbnail_path.replace(thumbnail, `/${serie.name}`),
+          })
+          .where(eq(seriesTable.id, serie.id));
       });
     });
   } catch (err) {

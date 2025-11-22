@@ -5,4 +5,5 @@ export const seriesTable = sqliteTable("series", {
   name: text().notNull(),
   src: text().notNull(),
   videos: text(),
+  thumbnail: text(),
 });
