@@ -1,0 +1,30 @@
+# Node Modules
+node_modules/
+
+# Locks files
+package-lock.json
+pnpm-lock.yalm
+
+# Enviroument file
+.env
+
+# Compile file
+dist/
+
+# Public root, experimental folder
+public/videos/*
+!public/videos/.gitignore
+public/thumbnails/*
+!public/thumbnails/.gitignore
+
+# Config file
+config.json
+
+# Database
+database/
+
+# VSC configs folder
+.vscode
+
+# drizzle config
+drizzle

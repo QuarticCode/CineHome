@@ -1,0 +1,38 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "Servidor el cual nos servira para cargar videos y verlos de manera local en cualquier dispositivo",
+  "license": "ISC",
+  "author": "LuisSteel07",
+  "type": "commonjs",
+  "main": "src/server.ts",
+  "scripts": {
+    "dev": "nodemon --watch src --exec ts-node src/server.ts",
+    "tw": "npx @tailwindcss/cli -i ./css/input.css -o ./css/output.css --watch",
+    "db:push": "npx drizzle-kit push"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.14",
+    "bcryptjs": "^3.0.2",
+    "better-sqlite3": "^12.4.1",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.2.3",
+    "drizzle-orm": "^0.44.6",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "reflect-metadata": "^0.2.2",
+    "tailwindcss": "^4.1.14",
+    "video.js": "^8.23.4"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/cookie-parser": "^1.4.9",
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.6.2",
+    "drizzle-kit": "^0.31.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

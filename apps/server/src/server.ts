@@ -2,7 +2,6 @@ import express from "express";
 import path from "path";
 
 const app = express();
-const PORT = 3000;
 
 import home from "./routes/home";
 import video from "./routes/video";
@@ -66,6 +65,6 @@ app.use(administrator);
 app.use(SettingsRoute);
 app.use(SeriesRoute);
 
-app.listen(PORT, "0.0.0.0", () => {
-  console.log(`Servidor corriendo en http://localhost:${PORT}`);
+app.listen(parseInt(process.env.PORT!), "0.0.0.0", () => {
+  console.log(`Servidor corriendo en http://localhost:${process.env.PORT}`);
 });

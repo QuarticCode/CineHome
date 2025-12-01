@@ -1,30 +1,41 @@
-# Node Modules
-node_modules/
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# Locks files
-package-lock.json
-pnpm-lock.yalm
+# Dependencies
+node_modules
+.pnp
+.pnp.js
 
-# Enviroument file
+# Local env files
 .env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
 
-# Compile file
-dist/
+# Testing
+coverage
 
-# Public root, experimental folder
-public/videos/*
-!public/videos/.gitignore
-public/thumbnails/*
-!public/thumbnails/.gitignore
+# Turbo
+.turbo
 
-# Config file
-config.json
+# Vercel
+.vercel
 
-# Database
-database/
+# Build Outputs
+.next/
+out/
+build
+dist
 
-# VSC configs folder
-.vscode
 
-# drizzle config
-drizzle
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Misc
+.DS_Store
+*.pem
+
+# configs
+.vscode/
