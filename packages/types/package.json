@@ -1,0 +1,20 @@
+{
+  "name": "@repo/types",
+  "version": "1.0.0",
+  "description": "Aqui estan los tipos de datos del monorepo",
+  "scripts": {
+    "dev": "tsc --watch",
+    "build": "tsc"
+  },
+  "keywords": [],
+  "author": "LuisSteel07",
+  "license": "ISC",
+  "dependencies": {
+    "@repo/types": "link:",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*"
+  }
+}
